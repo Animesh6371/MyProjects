@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rhythmo - Forgot Password</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<!-- You might want to link to your existing Style.css or keep the styles inline like the login page -->
+</head>
+ <style>
+ 	 body, html {
+      height: 100%;
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .split-container {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+    }
+
+	 .left-side {
+	  flex: 0 0 35%;
+	  position: relative;
+	  z-index: 2;
+	}
+
+
+	.left-side .slide-image {
+	  position: absolute;
+	  top: 0;
+	  left: 0;
+	  width: 184%;
+	  height: 102%;
+	  background-size: cover;
+	  background-position: center;
+	  opacity: 0;
+	  animation: slideShow 64s infinite;
+	}
+
+    /* NOTE: You should replace these with your actual image paths */
+    .left-side .slide-image:nth-child(1) { background-image: url('https://images.unsplash.com/photo-1511379938547-c1f69419868d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNjAzNTV8MHwxfGFsbHx8fHx8fHx8fDE3MzA4OTA4ODZ8&ixlib=rb-4.0.3&q=80&w=1080'); animation-delay: 0s; }
+    .left-side .slide-image:nth-child(2) { background-image: url('https://images.unsplash.com/photo-1470225620780-dba8ba36b745?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNjAzNTV8MHwxfGFsbHx8fHx8fHx8fDE3MzA4OTA4ODZ8&ixlib=rb-4.0.3&q=80&w=1080'); animation-delay: 4s; }
+    .left-side .slide-image:nth-child(3) { background-image: url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNjAzNTV8MHwxfGFsbHx8fHx8fHx8fDE3MzA4OTA4ODZ8&ixlib=rb-4.0.3&q=80&w=1080'); animation-delay: 8s; }
+    .left-side .slide-image:nth-child(4) { background-image: url('https://images.unsplash.com/photo-1487180144351-b8472da7d491?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNjAzNTV8MHwxfGFsbHx8fHx8fHx8fDE3MzA4OTA4ODZ8&ixlib=rb-4.0.3&q=80&w=1080'); animation-delay: 12s; }
+    .left-side .slide-image:nth-child(5) { background-image: url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNjAzNTV8MHwxfGFsbHx8fHx8fHx8fDE3MzA4OTA4ODZ8&ixlib=rb-4.0.3&q=80&w=1080'); animation-delay: 16s; }
+    .left-side .slide-image:nth-child(6) { background-image: url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNjAzNTV8MHwxfGFsbHx8fHx8fHx8fDE3MzA4OTA4ODZ8&ixlib=rb-4.0.3&q=80&w=1080'); animation-delay: 20s; }
+    .left-side .slide-image:nth-child(7) { background-image: url('https://images.unsplash.com/photo-1459749411175-04bf5292ceea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNjAzNTV8MHwxfGFsbHx8fHx8fHx8fDE3MzA4OTA4ODZ8&ixlib=rb-4.0.3&q=80&w=1080'); animation-delay: 24s; }
+    .left-side .slide-image:nth-child(8) { background-image: url('https://images.unsplash.com/photo-1499415479124-a3a825b842da?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNjAzNTV8MHwxfGFsbHx8fHx8fHx8fDE3MzA4OTA4ODZ8&ixlib=rb-4.0.3&q=80&w=1080'); animation-delay: 28s; }
+    .left-side .slide-image:nth-child(9) { background-image: url('https://images.unsplash.com/photo-1478737270239-2f02b77fc618?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNjAzNTV8MHwxfGFsbHx8fHx8fHx8fDE3MzA4OTA4ODZ8&ixlib=rb-4.0.3&q=80&w=1080'); animation-delay: 32s; }
+    .left-side .slide-image:nth-child(10) { background-image: url('https://images.unsplash.com/photo-1426260197770-10166a26e44a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNjAzNTV8MHwxfGFsbHx8fHx8fHx8fDE3MzA4OTA4ODZ8&ixlib=rb-4.0.3&q=80&w=1080'); animation-delay: 36s; }
+    .left-side .slide-image:nth-child(11) { background-image: url('https://images.unsplash.com/photo-1524230659266-1a633706a55c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNjAzNTV8MHwxfGFsbHx8fHx8fHx8fDE3MzA4OTA4ODZ8&ixlib=rb-4.0.3&q=80&w=1080'); animation-delay: 40s; }
+    .left-side .slide-image:nth-child(12) { background-image: url('https://images.unsplash.com/photo-1485579149621-3123dd979885?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNjAzNTV8MHwxfGFsbHx8fHx8fHx8fDE3MzA4OTA4ODZ8&ixlib=rb-4.0.3&q=80&w=1080'); animation-delay: 44s; }
+    .left-side .slide-image:nth-child(13) { background-image: url('https://images.unsplash.com/photo-1483000805330-4eaf0e0198da?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNjAzNTV8MHwxfGFsbHx8fHx8fHx8fDE3MzA4OTA4ODZ8&ixlib=rb-4.0.3&q=80&w=1080'); animation-delay: 48s; }
+    .left-side .slide-image:nth-child(14) { background-image: url('https://images.unsplash.com/photo-1524678606370-a47625cb810c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNjAzNTV8MHwxfGFsbHx8fHx8fHx8fDE3MzA4OTA4ODZ8&ixlib=rb-4.0.3&q=80&w=1080'); animation-delay: 52s; }
+    .left-side .slide-image:nth-child(15) { background-image: url('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNjAzNTV8MHwxfGFsbHx8fHx8fHx8fDE3MzA4OTA4ODZ8&ixlib=rb-4.0.3&q=80&w=1080'); animation-delay: 56s; }
+    .left-side .slide-image:nth-child(16) { background-image: url('https://images.unsplash.com/photo-1586092525287-0b871c5b364a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNjAzNTV8MHwxfGFsbHx8fHx8fHx8fDE3MzA4OTA4ODZ8&ixlib=rb-4.0.3&q=80&w=1080'); animation-delay: 60s; }
+    
+    @keyframes slideShow {
+      0% { opacity: 0; transform: scale(1.1) rotate(-5deg); }
+      8% { opacity: 1; transform: scale(1) rotate(0deg); }
+      30% { opacity: 1; transform: scale(1) rotate(0deg); }
+      38% { opacity: 0; transform: scale(1.1) rotate(5deg); }
+      100% { opacity: 0; }
+    }
+
+    .right-side {
+      flex: 1;
+      background: linear-gradient(135deg, #00008B 0%, #4b6cb7 50%, #e0e0ff 100%);
+      clip-path: polygon(20% 0, 100% 0, 100% 100%, 45% 100%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding-left: 32%;
+      position: relative;
+    }
+
+    .slogan {
+      position: absolute;
+      top: 60px;
+      left: 46%;
+      color: #cce6ff;
+      font-size: 1.8rem;
+      font-weight: 600;
+      text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
+      white-space: nowrap;
+      font-style: italic;
+      font-family: cursive;
+      align-items: center;
+    }
+
+    .form-container { /* Renamed from login-form for clarity */
+      width: 100%;
+      max-width: 370px;
+      background: rgba(10, 15, 44, 0.7);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+      animation: fadeIn 1.2s ease-in;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .form-container h2 {
+      margin-bottom: 15px;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    
+    .form-container p {
+        font-size: 0.9rem;
+        color: #e0e0ff;
+        margin-bottom: 25px;
+    }
+
+    .form-label, .form-control::placeholder {
+      color: #f0f0f0;
+    }
+
+	.form-control {
+	  border-radius: 10px;
+	  background-color: rgba(255, 255, 255, 0.08);
+	  border: 1px solid rgba(255, 255, 255, 0.2);
+	  color: #fff;
+	}
+	
+	.form-control:focus {
+	  color: #fff;
+	  background-color: rgba(255, 255, 255, 0.1);
+	  border-color: #4b6cb7;
+	  outline: 0;
+	  box-shadow: 0 0 0 0.25rem rgba(75, 108, 183, 0.4);
+	}
+	
+	input:-webkit-autofill,
+	input:-webkit-autofill:hover, 
+	input:-webkit-autofill:focus, 
+	input:-webkit-autofill:active {
+	    -webkit-text-fill-color: #fff !important;
+	    box-shadow: 0 0 0 30px rgba(22, 32, 70, 0.9) inset !important;
+	    background-color: transparent !important;
+	}
+
+    .btn-primary {
+      background: linear-gradient(to right, #1e3c72, #2a5298);
+      border: none;
+      border-radius: 10px;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(to right, #2a5298, #1e3c72);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+ </style>
+<body>
+  <div class="split-container">
+    <div class="left-side">
+      <!-- Image placeholders for the slideshow -->
+      <div class="slide-image"></div> <div class="slide-image"></div>
+      <div class="slide-image"></div> <div class="slide-image"></div>
+      <div class="slide-image"></div> <div class="slide-image"></div>
+      <div class="slide-image"></div> <div class="slide-image"></div>
+      <div class="slide-image"></div> <div class="slide-image"></div>
+      <div class="slide-image"></div> <div class="slide-image"></div>
+      <div class="slide-image"></div> <div class="slide-image"></div>
+      <div class="slide-image"></div> <div class="slide-image"></div>
+    </div>
+    <div class="right-side">
+      <div class="slogan" id="slogan-text">Feel Every Vibe, Live Every Beat</div>
+      <div class="form-container">
+        <h2>
+          <span class="material-icons">lock_reset</span> Forgot Password?
+        </h2>
+        <p>No worries! Enter your email and we'll send you a reset link.</p>
+        
+        <form th:action="@{/sendResetLink}" method="post">
+         <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+         <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" id="email" name="email" class="form-control" placeholder="Enter your registered email" required>
+        </div>
+             
+          <button type="submit" class="btn btn-primary w-100 mt-3" id="resetBtn">
+            <span class="spinner-border spinner-border-sm d-none me-2" role="status" aria-hidden="true" id="spinner"></span> Send Reset Link
+          </button>
+
+          <div class="mt-4 text-center">
+            <small><a th:href="@{/logpage}" class="text-light text-decoration-none">Back to Login</a></small>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Reusing the slogan animation from your login page
+    const slogans = [
+      "Feel Every Vibe, Live Every Beat 🎶",
+      "Where Music Meets Emotion 🌈",
+      "Let the Rhythm Guide You 🎧",
+      "Sing Your Heart Out 💖"
+    ];
+    let sloganIndex = 0;
+    const sloganElement = document.getElementById("slogan-text");
+
+    setInterval(() => {
+      sloganIndex = (sloganIndex + 1) % slogans.length;
+      sloganElement.textContent = slogans[sloganIndex];
+    }, 4000);
+
+    // Reusing the spinner logic for form submission
+    document.querySelector("form").addEventListener("submit", function (e) {
+      const spinner = document.getElementById("spinner");
+      spinner.classList.remove("d-none");
+      document.getElementById("resetBtn").disabled = true;
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

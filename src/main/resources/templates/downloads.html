@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rhythmo - Feel The Beat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* Dark background */
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at top, rgba(59, 130, 246, 0.3), transparent 70%);
+        }
+        .cta-gradient {
+            background: linear-gradient(90deg, #3B82F6, #8B5CF6);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        /* Style for the back-to-top button to ensure it transitions smoothly */
+        #back-to-top {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+        #back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+<body class="text-gray-200">
+
+    <!-- Header -->
+    <header class="absolute top-0 left-0 right-0 z-10 py-6 px-4 sm:px-6 lg:px-8">
+        <nav class="container mx-auto flex justify-between items-center">
+            <!-- Made logo a link to the top of the page -->
+            <a href="#" class="flex items-center space-x-3">
+                 <svg class="h-8 w-8 text-blue-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 9l10.5-3m0 6.553v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 11-.99-3.467l2.31-.66a2.25 2.25 0 001.632-2.163zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 01-.99-3.467l2.31-.66A2.25 2.25 0 009 15.553z" />
+                </svg>
+                <h1 class="text-2xl font-bold text-white">Rhythmo</h1>
+            </a>
+            <a href="/mainPage" class="hidden sm:inline-block bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-5 rounded-lg transition-colors">
+                back to main page
+            </a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative min-h-screen flex items-center justify-center text-center overflow-hidden pt-20">
+            <div class="hero-gradient absolute inset-0"></div>
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 z-10">
+                <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold text-white tracking-tighter leading-tight mb-4">
+                    Feel the Beat. <br class="hidden md:block"> Find Your <span class="text-blue-400">Rhythm.</span>
+                </h1>
+                <p class="max-w-2xl mx-auto text-lg md:text-xl text-gray-300 mb-8">
+                    Discover millions of songs, create personalized playlists, and enjoy high-fidelity sound wherever you go. Your next favorite track is waiting.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+                    <a href="#" class="flex items-center justify-center w-full sm:w-auto bg-white text-gray-900 font-semibold py-3 px-6 rounded-lg shadow-lg hover:bg-gray-200 transition-transform transform hover:scale-105">
+                        <svg class="w-6 h-6 mr-3" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M19.36,6.34a1,1,0,0,0-1.05-.22l-1.5,1-1.3-1.29a1,1,0,0,0-1.41,0l-3,3a1,1,0,0,0,0,1.41l1.1,1.1-2.48,2.48a3.2,3.2,0,0,0,0,4.53,3.25,3.25,0,0,0,4.53,0l2.48-2.48,1.1,1.1a1,1,0,0,0,1.41,0l3-3a1,1,0,0,0,0-1.41L20.41,8.16l1-1.5A1,1,0,0,0,19.36,6.34ZM11,18.2a1.2,1.2,0,0,1-1.7,0,1.2,1.2,0,0,1,0-1.7L12.5,13.3l1.7,1.7Zm3.71-3.71-1.7-1.7,2.83-2.83,1.7,1.7ZM18,9.58,16.42,8,18,6.42,19.58,8Z"/></svg>
+                        Download on the App Store
+                    </a>
+                    <a href="#" class="flex items-center justify-center w-full sm:w-auto bg-gray-800 text-white font-semibold py-3 px-6 rounded-lg border border-gray-600 hover:bg-gray-700 transition-transform transform hover:scale-105">
+                        <svg class="w-6 h-6 mr-3" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M21.6,8.23a1,1,0,0,0-1,0L13,12.58V4.83a1,1,0,0,0-1-1H4A1,1,0,0,0,3,4.83V19.17a1,1,0,0,0,1,1H12a1,1,0,0,0,1-1V12.58l7.6-4.35A1,1,0,0,0,21.6,8.23ZM11,18.17H5V5.83h6Zm4.46-6.34L19,9.42l-3.53-2V9.83Z"/></svg>
+                        Get it on Google Play
+                    </a>
+                </div>
+                 <!-- App Screenshot -->
+                <div class="relative max-w-4xl mx-auto">
+                    <div class="absolute inset-0 bg-blue-500/20 rounded-full blur-3xl"></div>
+                    <img src="images/UI.jpg" alt="Rhythmo App Screenshot" class="relative rounded-2xl shadow-2xl border-4 border-gray-700">
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="py-20 sm:py-32">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white">Everything You Need to Listen</h2>
+                    <p class="mt-4 text-lg text-gray-400">All the best features in one seamless experience.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Feature 1 -->
+                    <div class="glass-effect p-8 rounded-2xl text-center">
+                        <div class="flex items-center justify-center h-16 w-16 bg-blue-500/20 rounded-xl mx-auto mb-6">
+                            <svg class="h-8 w-8 text-blue-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" /></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">High-Fidelity Sound</h3>
+                        <p class="text-gray-400">Experience your music in lossless audio quality. Hear every detail, just as the artist intended.</p>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div class="glass-effect p-8 rounded-2xl text-center">
+                        <div class="flex items-center justify-center h-16 w-16 bg-purple-500/20 rounded-xl mx-auto mb-6">
+                            <svg class="h-8 w-8 text-purple-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 010 3.75H5.625a1.875 1.875 0 010-3.75z" /></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Smart Playlists</h3>
+                        <p class="text-gray-400">Let our AI curate playlists for your mood, activity, or favorite genres. Always fresh, always you.</p>
+                    </div>
+                    <!-- Feature 3 -->
+                    <div class="glass-effect p-8 rounded-2xl text-center">
+                        <div class="flex items-center justify-center h-16 w-16 bg-green-500/20 rounded-xl mx-auto mb-6">
+                           <svg class="h-8 w-8 text-green-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Offline Listening</h3>
+                        <p class="text-gray-400">Download your favorite songs, albums, and playlists. Listen anywhere, even without an internet connection.</p>
+                    </div>
+                    <!-- Feature 4 -->
+                    <div class="glass-effect p-8 rounded-2xl text-center">
+                        <div class="flex items-center justify-center h-16 w-16 bg-pink-500/20 rounded-xl mx-auto mb-6">
+                            <svg class="h-8 w-8 text-pink-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" /></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Lyrics & More</h3>
+                        <p class="text-gray-400">Sing along with real-time lyrics and discover interesting facts and stories behind the music.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CTA Section -->
+        <section id="download" class="py-20 sm:py-24">
+             <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="cta-gradient text-white rounded-3xl shadow-2xl p-8 sm:p-16 text-center">
+                     <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">Start Listening Today</h2>
+                     <p class="max-w-xl mx-auto text-lg text-blue-100 mb-8">Download Rhythmo now on iOS and Android. It's free to get started.</p>
+                     <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <a href="#" class="flex items-center justify-center w-full sm:w-auto bg-white text-gray-900 font-semibold py-3 px-6 rounded-lg shadow-lg hover:bg-gray-200 transition-transform transform hover:scale-105">
+                            <svg class="w-6 h-6 mr-3" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M19.36,6.34a1,1,0,0,0-1.05-.22l-1.5,1-1.3-1.29a1,1,0,0,0-1.41,0l-3,3a1,1,0,0,0,0,1.41l1.1,1.1-2.48,2.48a3.2,3.2,0,0,0,0,4.53,3.25,3.25,0,0,0,4.53,0l2.48-2.48,1.1,1.1a1,1,0,0,0,1.41,0l3-3a1,1,0,0,0,0-1.41L20.41,8.16l1-1.5A1,1,0,0,0,19.36,6.34ZM11,18.2a1.2,1.2,0,0,1-1.7,0,1.2,1.2,0,0,1,0-1.7L12.5,13.3l1.7,1.7Zm3.71-3.71-1.7-1.7,2.83-2.83,1.7,1.7ZM18,9.58,16.42,8,18,6.42,19.58,8Z"/></svg>
+                            Download on the App Store
+                        </a>
+                        <a href="#" class="flex items-center justify-center w-full sm:w-auto bg-black bg-opacity-20 text-white font-semibold py-3 px-6 rounded-lg border border-white/50 hover:bg-opacity-30 transition-transform transform hover:scale-105">
+                            <svg class="w-6 h-6 mr-3" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M21.6,8.23a1,1,0,0,0-1,0L13,12.58V4.83a1,1,0,0,0-1-1H4A1,1,0,0,0,3,4.83V19.17a1,1,0,0,0,1,1H12a1,1,0,0,0,1-1V12.58l7.6-4.35A1,1,0,0,0,21.6,8.23ZM11,18.17H5V5.83h6Zm4.46-6.34L19,9.42l-3.53-2V9.83Z"/></svg>
+                            Get it on Google Play
+                        </a>
+                    </div>
+                </div>
+             </div>
+        </section>
+
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900/50">
+        <div class="container mx-auto py-6 px-4 sm:px-6 lg:px-8 text-center text-gray-400">
+           <p>&copy; 2025 Rhythmo. All Rights Reserved. Crafted with passion.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" id="back-to-top" class="fixed bottom-8 right-8 bg-blue-500 hover:bg-blue-600 text-white p-3 rounded-full shadow-lg z-20">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+        </svg>
+    </a>
+
+    <script>
+        // Back to Top Button Logic
+        const backToTopButton = document.getElementById('back-to-top');
+
+        window.addEventListener('scroll', () => {
+            // Show button after scrolling down 300px
+            if (window.scrollY > 300) {
+                backToTopButton.classList.add('show');
+            } else {
+                backToTopButton.classList.remove('show');
+            }
+        });
+    </script>
+
+</body>
+</html>

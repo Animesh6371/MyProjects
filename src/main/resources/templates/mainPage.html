@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rhythmo.com</title>
+  
+  <meta name="_csrf" th:content="${_csrf.token}"/>
+  <meta name="_csrf_header" th:content="${_csrf.headerName}"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background: linear-gradient(-45deg, #1e3c72, #2a5298, #1e3c72, #0f2027);
+      background-size: 400% 400%;
+      animation: infinityLoop 16s ease-in-out infinite;
+      color: #fff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+    }
+    @keyframes infinityLoop {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .navbar {
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+    .navbar-brand span {
+      font-weight: bold;
+      font-size: 28px;
+      background: linear-gradient(to right, #00f0ff, #9b5de5, #ff0080);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -moz-background-clip: text;
+      color: transparent;
+    }
+    .nav-link, .dropdown-item { color: #fff; transition: 0.3s; position: relative; }
+    .nav-link::after { content: ''; position: absolute; left: 0; bottom: 0; width: 0; height: 2px; background-color: #ffd369; transition: width 0.3s ease-in-out; }
+    .nav-link:hover::after { width: 100%; }
+    .nav-link:hover, .dropdown-item:hover { color: #ffd369; }
+    .dropdown-menu { background-color: #1b1f30; }
+    .hero {
+      min-height: 89vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      background-color: rgba(0,0,0,0.6);
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      padding: 60px 20px;
+      transition: background-image 1s ease-in-out;
+    }
+    
+    .ai-mic-container {
+        position: fixed;
+        bottom: 135px;
+        right: 0px;
+        width: 80px;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9998;
+    }
+
+    .ai-mic-btn {
+        position: relative;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        border: none;
+        background: linear-gradient(45deg, #f86cfc, #6c8cff);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 0 20px rgba(248, 108, 252, 0.6), 0 0 30px rgba(108, 140, 255, 0.6);
+        z-index: 9999;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .ai-mic-btn:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 30px #f86cfc, 0 0 45px #6c8cff;
+    }
+
+    .mic-icon {
+        width: 28px;
+        height: 28px;
+        fill: none;
+        stroke: white;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+    
+    .ai-mic-container::before,
+    .ai-mic-container::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background-color: rgba(108, 140, 255, 0.7);
+        animation: ripple 2s infinite ease-out;
+        z-index: -1;
+    }
+
+    .ai-mic-container::after {
+        animation-delay: 1s;
+    }
+
+    @keyframes ripple {
+        0% {
+            width: 60px;
+            height: 60px;
+            opacity: 0.7;
+        }
+        100% {
+            width: 120px;
+            height: 120px;
+            opacity: 0;
+        }
+    }
+    
+    .hero h1 { font-size: 3rem; }
+    .hero .btn { margin: 10px; transition: transform 0.3s, background-color 0.3s; }
+    .hero .btn:hover { transform: scale(1.05); background-color: #ffd369; color: #000; }
+    .features .card { background-color: rgba(255, 255, 255, 0.05); border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.1); color: #fff; transition: transform 0.3s ease; }
+    .features .card:hover { transform: scale(1.03); background-color: rgba(255, 255, 255, 0.1); cursor: pointer; }
+    .mood-tag { background: #ffd369; color: #000; padding: 10px 15px; border-radius: 20px; margin: 5px; font-weight: bold; display: inline-block; cursor: pointer; }
+    .mood-tag:hover { background-color: #ffe299; }
+    footer { background: linear-gradient(to right, #0f2027, #203a43, #2c5364); color: #fff; padding: 40px 20px; text-align: center; }
+    footer a { color: #fff; text-decoration: none; margin: 0 10px; }
+    footer a:hover { color: #ffd369; }
+    .mic-btn { position: fixed; bottom: 145px; right: 10px; background-color: #ff7e5f; color: #fff; border: none; border-radius: 50%; width: 60px; height: 60px; font-size: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 9999; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+    #suggestions .list-group-item { background:#1b1f30; color:#fff; border-color:#2c5364; cursor: pointer; }
+    #suggestions .list-group-item:hover, #suggestions .list-group-item.active { background:#2c5364; color:#ffd369; }
+    .music-player { position: fixed; bottom: 0; left: 0; width: 100%; background: #181818; border-top: 1px solid #282828; padding: 10px 20px; display: none; align-items: center; justify-content: flex-start; z-index: 1050; gap: 15px; }
+    .player-thumbnail { width: 164px; height: 119px; border-radius: 4px; object-fit: cover; flex-shrink: 0; }
+    #songInfo { color: #fff; font-weight: bold; font-size: 1.1em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-grow: 1; }
+    .controls-and-info { flex-grow: 1; display: flex; flex-direction: column; justify-content: center; margin: 0 15px; min-width: 0; }
+    .progress-bar-container { width: 100%; height: 4px; background-color: #555; border-radius: 2px; cursor: pointer; margin-top: 5px; }
+    .progress-bar { width: 0%; height: 100%; background-color: #fff; border-radius: 2px; }
+    .play-pause-btn { background: none; border: 2px solid #fff; color: #fff; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    .play-pause-btn:hover { background-color: rgba(255, 255, 255, 0.2); }
+    .player-actions { display: flex; align-items: center; gap: 10px; margin-left: 15px; }
+    .action-btn { background: none; border: none; color: #fff; cursor: pointer; opacity: 0.7; transition: opacity 0.2s; }
+    .action-btn:hover { opacity: 1; }
+    #aiStatus { position: fixed; bottom: 215px; right: 10px; background-color: rgba(255, 255, 255, 0.9); color: #222; padding: 10px 15px; border-radius: 12px; font-weight: bold; display: none; z-index: 9999; display: flex; align-items: center; }
+    .listening-dot { width: 10px; height: 10px; background-color: #ff7e5f; border-radius: 50%; margin-right: 8px; animation: pulse 1.5s infinite; }
+    #favoriteBtn .material-icons { color: white; transition: color 0.3s ease; }
+    #favoriteBtn.active .material-icons { color: red; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#"><img class="logo" style="height: 50px; width: 50px;" src="/logo/logo2.png" alt="logo"><span>Rythmo</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+          <li class="nav-item"><a sec:authorize="isAuthenticated()" class="nav-link" th:href="@{/playlist}">Playlist</a></li>
+          <li class="nav-item"><a sec:authorize="isAuthenticated()" class="nav-link" th:href="@{/favorite}">Favorites</a></li>
+          <li class="nav-item"><a sec:authorize="isAuthenticated()" class="nav-link" th:href="@{/trending}">Trending</a></li>
+          <li class="nav-item"><a sec:authorize="isAuthenticated()" class="nav-link" th:href="@{/downloads}">Downloads</a></li>
+        </ul>
+        <form id="searchForm" class="d-flex me-3" role="search" autocomplete="off">
+          <div class="position-relative w-100">
+            <input id="searchInput" class="form-control me-2" type="search" placeholder="Search songs…" aria-label="Search">
+            <ul id="suggestions" class="list-group position-absolute w-100" style="z-index:1000; max-height:240px; overflow-y:auto; display:none;"></ul>
+          </div>
+          <button class="btn btn-outline-light ms-2" type="submit">Search</button>
+        </form>
+        <div class="dropdown">
+          <button class="btn btn-outline-light dropdown-toggle" type="button" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false">Profile</button>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+            <li><a sec:authorize="isAnonymous()" class="dropdown-item" th:href="@{/logpage}">Login</a></li>
+            <li><a sec:authorize="isAnonymous()" class="dropdown-item" th:href="@{/regpage}">Signup</a></li>
+            <li><a sec:authorize="isAuthenticated()" class="dropdown-item" th:href="@{/profile}">Your Profile</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div id="results" class="container mt-3 text-white"></div>
+
+  <section id="home" class="hero">
+    <div>
+      <h1>Feel the Rhythm, Live the Moment</h1>
+      <a href="#moods" class="btn btn-light">Explore Moods</a>
+    </div>
+  </section>
+
+  <section id="moods" class="features py-5">
+    <div class="container text-center">
+      <h2 class="mb-4">Discover by Mood</h2>
+      <div id="moodTagsContainer">
+        <span class="mood-tag">Happy</span>
+        <span class="mood-tag">Sad</span>
+        <span class="mood-tag">Chill</span>
+        <span class="mood-tag">Party</span>
+        <span class="mood-tag">Romantic</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="favorites" class="features py-5">
+      </section>
+	
+  <div id="musicPlayer" class="music-player">
+    <div id="youtube-player" style="width:0; height:0; overflow:hidden;"></div>
+    <img id="playerThumbnail" src="" alt="Song Thumbnail" class="player-thumbnail">
+    <div class="controls-and-info">
+      <div id="songInfo">Now Playing...</div>
+      <div class="progress-bar-container">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+    </div>
+    <div class="player-actions">
+      <button id="favoriteBtn" class="action-btn" title="Favorite"><span class="material-icons">favorite_border</span></button>
+      <button id="playPauseBtn" class="play-pause-btn"><span class="material-icons">play_arrow</span></button>
+      <button id="saveOfflineBtn" class="action-btn" title="Save for Offline"><span class="material-icons">download_for_offline</span></button>
+    </div>
+  </div>
+  
+  <footer>
+    <p>&copy; 2025 Rhythmo. All rights reserved.</p>
+    <p><a href="/about.html">About</a> | <a href="/contactUs.html">Contact</a> | <a href="/PrivacyPolicy.html">Privacy Policy</a></p>
+  </footer>
+
+  <div id="aiStatus">
+    <div class="listening-dot"></div>
+    <span id="aiStatusText">Listening...</span>
+  </div>
+  <button class="mic-btn" id="micBtn"><span class="material-icons">mic</span></button>
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // ===================================================================
+    // GLOBAL VARIABLES
+    // ===================================================================
+    let player;
+    let progressInterval;
+    let currentSong = null;
+    const favoriteSongIds = new Set();
+    const micBtn = document.getElementById('micBtn');
+    const aiStatus = document.getElementById('aiStatus');
+    const aiStatusText = document.getElementById('aiStatusText');
+    let currentPlaylist = [];
+    let currentTrackIndex = 0;
+
+    // ===================================================================
+    // INITIALIZATION: Fetch favorites when the page loads
+    // ===================================================================
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const response = await fetch('/api/favorites/ids');
+        if (response.ok) {
+          const ids = await response.json();
+          ids.forEach(id => favoriteSongIds.add(id));
+          console.log('Favorites loaded:', favoriteSongIds);
+        } else {
+          console.log('User not logged in or error fetching favorites.');
+        }
+      } catch (error) {
+        console.error('Error fetching favorite IDs:', error);
+      }
+    });
+
+    // ===================================================================
+    // PLAYER LOGIC
+    // ===================================================================
+    function playSong(videoId, title, thumbnailUrl) {
+      currentSong = { youtubeId: videoId, title: title, thumbnail: thumbnailUrl };
+      const playerBar = document.getElementById("musicPlayer");
+      document.getElementById("playerThumbnail").src = thumbnailUrl;
+      document.getElementById("songInfo").textContent = title;
+      playerBar.style.display = "flex";
+      updateFavoriteButtonState(videoId);
+      if (player) {
+        player.loadVideoById(videoId);
+      } else {
+        player = new YT.Player("youtube-player", {
+          height: "0", width: "0", videoId: videoId,
+          playerVars: { autoplay: 1, controls: 0 },
+          events: { onReady: onPlayerReady, onStateChange: onPlayerStateChange },
+        });
+      }
+    }
+    function onYouTubeIframeAPIReady() { /* Required by YouTube API */ }
+    function onPlayerReady(event) { event.target.playVideo(); }
+    function onPlayerStateChange(event) {
+      const isPlaying = event.data === YT.PlayerState.PLAYING;
+      document.querySelector("#playPauseBtn .material-icons").textContent = isPlaying ? "pause" : "play_arrow";
+      if (isPlaying) {
+        if (!progressInterval) progressInterval = setInterval(updateProgressBar, 1000);
+      } else {
+        clearInterval(progressInterval);
+        progressInterval = null;
+      }
+    }
+    function updateProgressBar() {
+      if (!player || !player.getDuration || player.getDuration() === 0) return;
+      const progress = (player.getCurrentTime() / player.getDuration()) * 100;
+      document.getElementById("progressBar").style.width = progress + "%";
+    }
+
+    function updateProgressBar() {
+        if (!player || !player.getDuration || player.getDuration() === 0) return;
+        const progress = (player.getCurrentTime() / player.getDuration()) * 100;
+        document.getElementById("progressBar").style.width = progress + "%";
+      }
+
+      // ===================================================================
+      // ✨ ADD THIS MISSING FUNCTION
+      // ===================================================================
+      function updateFavoriteButtonState(videoId) {
+          const favoriteBtn = document.getElementById('favoriteBtn');
+          // Check if the user is logged in and the favoriteSongIds set is available
+          if (window.favoriteSongIds && favoriteSongIds.has(videoId)) {
+              favoriteBtn.classList.add('active');
+              favoriteBtn.querySelector('.material-icons').textContent = 'favorite';
+          } else {
+              favoriteBtn.classList.remove('active');
+              favoriteBtn.querySelector('.material-icons').textContent = 'favorite_border';
+          }
+      }
+ // ===================================================================
+    // FAVORITE BUTTON LOGIC
+    // ===================================================================
+    document.getElementById('favoriteBtn').addEventListener('click', async () => {
+      if (!currentSong) return;
+
+      // 1. Read the CSRF token and header name from the meta tags
+      const csrfToken = document.querySelector('meta[name="_csrf"]').getAttribute('content');
+      const csrfHeader = document.querySelector('meta[name="_csrf_header"]').getAttribute('content');
+
+      try {
+        const response = await fetch('/api/favorites/toggle', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            // 2. Add the CSRF token to the request headers
+            [csrfHeader]: csrfToken
+          },
+          body: JSON.stringify(currentSong)
+        });
+
+        if (response.ok) {
+          if (favoriteSongIds.has(currentSong.youtubeId)) {
+            favoriteSongIds.delete(currentSong.youtubeId);
+          } else {
+            favoriteSongIds.add(currentSong.youtubeId);
+          }
+          updateFavoriteButtonState(currentSong.youtubeId);
+          console.log(await response.text());
+        } else if (response.status === 401 || response.status === 403) {
+          // It's good practice to handle both 401 (not logged in) and 403 (bad token)
+          window.location.href = '/logpage';
+        } else {
+          alert('Error updating favorites.');
+        }
+      } catch (error) {
+        console.error('Failed to toggle favorite:', error);
+      }
+    });
+
+    // ===================================================================
+    // SEARCH & SUGGESTION LOGIC
+    // ===================================================================
+    const form = document.getElementById("searchForm");
+    const input = document.getElementById("searchInput");
+    const resultsDiv = document.getElementById("results");
+    const suggestionsBox = document.getElementById("suggestions");
+    let debounceTimer;
+    let activeIndex = -1;
+    async function fetchSearch(query) {
+      const res = await fetch(`/api/music/search?query=${encodeURIComponent(query)}`);
+      return res.json();
+    }
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const query = input.value.trim();
+      if (!query) return;
+      const data = await fetchSearch(query);
+      resultsDiv.innerHTML = "";
+      document.querySelector('.hero').style.display = 'none'; // Hide hero on search
+      if (data && data.length) {
+        const resultGrid = document.createElement("div");
+        resultGrid.style.cssText = "display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px;";
+        data.forEach(song => {
+          const card = document.createElement("div");
+          card.style.cssText = "cursor: pointer; background: rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 10px; text-align: center;";
+          const cleanTitle = song.title.replace(/'/g, "\\'").replace(/"/g, '\\"');
+          card.setAttribute("onclick", `playSong('${song.videoId}', '${cleanTitle}', '${song.thumbnail}')`);
+          card.innerHTML = `<img src="${song.thumbnail}" style="width:100%; border-radius: 4px;"><p style="margin-top: 10px; font-size: 0.9em;">${song.title}</p>`;
+          resultGrid.appendChild(card);
+        });
+        resultsDiv.appendChild(resultGrid);
+      } else {
+        resultsDiv.textContent = "No results found.";
+      }
+      hideSuggestions();
+    });
+    input.addEventListener("input", () => { clearTimeout(debounceTimer); const q = input.value.trim(); if (!q) return hideSuggestions(); debounceTimer = setTimeout(async () => { try { const data = await fetchSearch(q); suggestionsBox.innerHTML = ""; activeIndex = -1; if (data && data.length) { data.slice(0, 5).forEach(song => { const li = document.createElement("li"); li.className = "list-group-item list-group-item-action"; li.textContent = song.title; li.dataset.value = song.title; li.addEventListener("click", () => { input.value = li.dataset.value; hideSuggestions(); form.requestSubmit(); }); suggestionsBox.appendChild(li); }); suggestionsBox.style.display = "block"; } else { hideSuggestions(); } } catch (err) { hideSuggestions(); } }, 300); });
+    input.addEventListener("keydown", (e) => { const items = [...suggestionsBox.children]; if (!items.length) return; if (e.key === "ArrowDown") { e.preventDefault(); activeIndex = Math.min(activeIndex + 1, items.length - 1); setActive(items); } else if (e.key === "ArrowUp") { e.preventDefault(); activeIndex = Math.max(activeIndex - 1, 0); setActive(items); } else if (e.key === "Enter" && activeIndex >= 0) { e.preventDefault(); const chosen = items[activeIndex]; input.value = chosen.dataset.value; hideSuggestions(); form.requestSubmit(); } else if (e.key === "Escape") { hideSuggestions(); } });
+    document.addEventListener("click", (e) => { if (e.target !== input && !suggestionsBox.contains(e.target)) hideSuggestions(); });
+    function setActive(items) { items.forEach(el => el.classList.remove("active")); if (items[activeIndex]) items[activeIndex].classList.add("active"); }
+    function hideSuggestions() { suggestionsBox.style.display = "none"; suggestionsBox.innerHTML = ""; activeIndex = -1; }
+ // ===================================================================
+    // AI MIC & MOOD LOGIC
+    // ===================================================================
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRecognition) {
+        const recognition = new SpeechRecognition();
+        recognition.continuous = false;
+        recognition.interimResults = false;
+        recognition.lang = 'en-US';
+        
+        micBtn.addEventListener('click', () => {
+            aiStatus.style.display = 'flex';
+            aiStatusText.textContent = 'Listening...';
+            aiStatus.querySelector('.listening-dot').style.display = 'block';
+            recognition.start();
+        });
+
+        recognition.onresult = async (event) => {
+            aiStatus.querySelector('.listening-dot').style.display = 'none';
+            const transcript = event.results[0][0].transcript;
+            aiStatusText.textContent = `You said: "${transcript}"`;
+
+            // Get the CSRF token from the meta tag for the secure POST request
+            const csrfToken = document.querySelector('meta[name="_csrf"]').getAttribute('content');
+            const csrfHeader = document.querySelector('meta[name="_csrf_header"]').getAttribute('content');
+
+            try {
+                // This now calls YOUR secure backend endpoint, not the AI directly
+                const response = await fetch("/api/ai/detect-mood", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        [csrfHeader]: csrfToken // Include the CSRF token
+                    },
+                    body: JSON.stringify({ text: transcript }),
+                });
+                
+                if (!response.ok) {
+                    throw new Error("Backend call failed with status: " + response.status);
+                }
+
+                const result = await response.json();
+                const searchQuery = result.query; // Get the search query from your backend
+                
+                aiStatusText.textContent = `Finding music for you...`;
+                
+                // Use the query to automatically trigger the YouTube search
+                input.value = searchQuery;      // 'input' is your searchInput element
+                form.requestSubmit();         // 'form' is your searchForm element
+
+            } catch (error) {
+                console.error("Error detecting mood via backend:", error);
+                aiStatusText.textContent = 'Sorry, I couldn\'t process that.';
+            }
+        };
+
+        recognition.onerror = (e) => { 
+            aiStatusText.textContent = 'Error: ' + e.error; 
+        };
+        
+        recognition.onend = () => { 
+            setTimeout(() => { aiStatus.style.display = 'none'; }, 4000); 
+        };
+    
+    } else {
+        console.warn('Speech Recognition not supported in this browser.');
+        // Hide the button if the feature is unavailable
+        document.querySelector('.ai-mic-container').style.display = 'none';
+    }
+
+
+    // ===================================================================
+    // OTHER EVENT LISTENERS
+    // ===================================================================
+    document.getElementById("playPauseBtn").addEventListener("click", () => {
+      if (!player) return;
+      const state = player.getPlayerState();
+      if (state === YT.PlayerState.PLAYING) player.pauseVideo();
+      else player.playVideo();
+    });
+    document.querySelector(".progress-bar-container").addEventListener("click", (e) => {
+      if (!player || !player.getDuration) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const percent = (e.clientX - rect.left) / rect.width;
+      player.seekTo(percent * player.getDuration(), true);
+    });
+    document.getElementById('saveOfflineBtn').addEventListener('click', () => {
+      if (!currentSong) return;
+      alert(`"${currentSong.title}" saved for offline access!`);
+    });
+    document.getElementById('moodTagsContainer').addEventListener('click', (e) => {
+        if(e.target.classList.contains('mood-tag')) {
+            const mood = e.target.textContent.toLowerCase();
+            const moodQueries = { happy: 'upbeat happy pop songs', sad: 'sad emotional acoustic songs', chill: 'lofi hip hop radio beats to relax', party: 'high energy party dance mix', romantic: 'romantic love songs playlist' };
+            const query = moodQueries[mood];
+            if(query) {
+                input.value = query;
+                form.requestSubmit();
+            }
+        }
+    });
+  </script>
+  
+  <script src="https://www.youtube.com/iframe_api"></script>
+  
+  <script>
+    // This script can remain separate as it's self-contained
+    const hero = document.querySelector('.hero');
+    const heroImages = [
+      "mainPageImg/photo1.png", "mainPageImg/photo2.png", "mainPageImg/photo3.png",
+      "mainPageImg/photo4.png", "mainPageImg/photo5.png", "mainPageImg/photo6.png",
+      "mainPageImg/photo7.png", "mainPageImg/photo8.png", "mainPageImg/photo9.png",
+      "mainPageImg/photo10.png"
+    ];
+    let heroIndex = 0;
+    function changeHeroBackground() {
+      hero.style.backgroundImage = `linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('${heroImages[heroIndex]}')`;
+      heroIndex = (heroIndex + 1) % heroImages.length;
+    }
+    changeHeroBackground();
+    setInterval(changeHeroBackground, 6000);
+  </script>
+</body>
+</html>

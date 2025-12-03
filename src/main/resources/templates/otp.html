@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rythmo - Verify Your Email</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide-react@0.292.0/dist/umd/lucide-react.min.js"></script>
+
+    <style>
+        /* Custom styles for the page */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #00008B 0%, #4b6cb7 50%, #e0e0ff 100%);
+        }
+        /* Style for OTP inputs to hide number spinners on some browsers */
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+
+   <div class="bg-slate-900/70 backdrop-blur-sm border border-slate-700 p-8 rounded-2xl shadow-lg w-full max-w-md mx-4 text-white">
+    <div class="text-center mb-8">
+        <div class="inline-block bg-blue-500/20 text-blue-300 p-3 rounded-full mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail-check"><path d="M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/><path d="m16 19 2 2 4-4"/></svg>
+        </div>
+        <h1 class="text-3xl font-bold text-white">Verify Your Email</h1>
+        <p class="text-gray-300 mt-2">We've sent a 6-digit code to <strong th:text="${email}">your.email@example.com</strong></p>
+    </div>
+
+    <form id="otp-form" th:action="@{/verify-otp}" method="post">
+    	<input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+        <input type="hidden" name="email" th:value="${email}" />
+        <input type="hidden" name="otp" id="otp-full" />
+
+        <div class="flex justify-center gap-3 mb-6" dir="ltr">
+        	
+            <input type="text" class="otp-input h-14 w-12 text-center text-2xl font-semibold bg-slate-800/50 border-2 border-slate-600 text-white rounded-lg focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition" maxlength="1" pattern="\d*">
+            <input type="text" class="otp-input h-14 w-12 text-center text-2xl font-semibold bg-slate-800/50 border-2 border-slate-600 text-white rounded-lg focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition" maxlength="1" pattern="\d*">
+            <input type="text" class="otp-input h-14 w-12 text-center text-2xl font-semibold bg-slate-800/50 border-2 border-slate-600 text-white rounded-lg focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition" maxlength="1" pattern="\d*">
+            <input type="text" class="otp-input h-14 w-12 text-center text-2xl font-semibold bg-slate-800/50 border-2 border-slate-600 text-white rounded-lg focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition" maxlength="1" pattern="\d*">
+            <input type="text" class="otp-input h-14 w-12 text-center text-2xl font-semibold bg-slate-800/50 border-2 border-slate-600 text-white rounded-lg focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition" maxlength="1" pattern="\d*">
+            <input type="text" class="otp-input h-14 w-12 text-center text-2xl font-semibold bg-slate-800/50 border-2 border-slate-600 text-white rounded-lg focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition" maxlength="1" pattern="\d*">
+        </div>
+        <button type="submit" class="w-full bg-gradient-to-r from-blue-700 to-blue-900 text-white font-semibold py-3 rounded-lg hover:from-blue-600 hover:to-blue-800 transition">Verify</button>
+    </form>
+    
+    <div th:if="${errorMsg}" class="mt-4 text-center font-medium text-red-400" th:text="${errorMsg}"></div>
+    <div th:if="${successMsg}" class="mt-4 text-center font-medium text-green-400" th:text="${successMsg}"></div>
+
+    <div class="text-center mt-6 text-gray-300">
+        Didn't receive the code? 
+        <a th:href="@{/resend-otp(email=${email})}" class="font-semibold text-blue-400 hover:text-blue-300">Resend</a>
+    </div>
+</div>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const otpInputs = document.querySelectorAll('.otp-input');
+        const otpForm = document.getElementById('otp-form');
+        const otpFullInput = document.getElementById('otp-full');
+
+        // Logic to auto-focus to the next input box
+        otpInputs.forEach((input, index) => {
+            input.addEventListener('input', (e) => {
+                if (e.target.value.length === 1 && index < otpInputs.length - 1) {
+                    otpInputs[index + 1].focus();
+                }
+            });
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && e.target.value.length === 0 && index > 0) {
+                    otpInputs[index - 1].focus();
+                }
+            });
+        });
+
+        // ✅ Before submitting, combine the 6 digits into the single hidden input field
+        otpForm.addEventListener('submit', (e) => {
+            let enteredOtp = '';
+            otpInputs.forEach(input => {
+                enteredOtp += input.value;
+            });
+            otpFullInput.value = enteredOtp;
+        });
+    });
+</script>
+</body>
+</html>
+

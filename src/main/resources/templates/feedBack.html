@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Feedback | Rhythmo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* --- NEW TWO-COLUMN LAYOUT & DESIGN --- */
+    body { 
+      margin: 0; 
+      background: linear-gradient(to right, #001f3f, #003366); /* Dark theme background */
+      font-family: 'Montserrat', sans-serif; 
+      color: #fff; /* Light text for readability */
+    }
+    .navbar { 
+      background: rgba(255, 255, 255, 0.05); 
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .navbar-brand { 
+      font-weight: bold; 
+      font-size: 1.6rem; 
+      background: linear-gradient(to right, #00ffff, #ff00ff); /* Reverted to original colorful logo */
+      -webkit-background-clip: text; 
+      -webkit-text-fill-color: transparent; 
+    }
+    .nav-link { 
+      color: #fff; /* Light nav link color */
+      font-weight: 600;
+      transition: color 0.3s ease; 
+    }
+    .nav-link:hover { 
+      color: #00ffff; 
+    }
+    .feedback-container {
+      display: flex;
+      max-width: 1100px;
+      margin: 60px auto;
+      background: rgba(255, 255, 255, 0.08); /* Dark, glassy container */
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4); /* Adjusted shadow for dark BG */
+      overflow: hidden;
+      animation: fadeInUp 0.7s ease-in-out;
+    }
+    @keyframes fadeInUp { 
+      from { opacity: 0; transform: translateY(50px); } 
+      to { opacity: 1; transform: translateY(0); } 
+    }
+    /* Left Info Panel */
+    .info-panel {
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      color: #fff;
+      padding: 50px 40px;
+      width: 40%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .info-panel h2 {
+      font-weight: 700;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+    .info-panel p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+    .info-icon {
+      font-size: 4rem;
+      text-align: center;
+      margin-top: 30px;
+      opacity: 0.5;
+    }
+    /* Right Form Panel */
+    .form-panel {
+      padding: 50px 40px;
+      width: 60%;
+    }
+    .form-control, .form-select { 
+      background-color: rgba(255, 255, 255, 0.1); /* Dark form fields */
+      border: 1px solid rgba(255, 255, 255, 0.2); 
+      color: #fff; /* Light text in forms */
+      border-radius: 8px; 
+      transition: all 0.3s ease;
+      padding: 12px;
+    }
+    .form-control:focus, .form-select:focus { 
+      background-color: rgba(255, 255, 255, 0.15); 
+      border-color: #00ffff; 
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.4); 
+    }
+    .star-rating { 
+      font-size: 2.2rem;
+      color: #666; /* Unselected stars color */
+      cursor: pointer;
+    }
+    .star-rating .fa-star {
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .star-rating .fa-star:hover,
+    .star-rating .fa-star.active { 
+      color: #ffc107; /* Active star color */
+      transform: scale(1.15); 
+    }
+    .btn-submit { 
+      background: linear-gradient(90deg, #00ffff, #ff00ff); /* Colorful submit button */
+      border: none; 
+      font-weight: 600; 
+      padding: 15px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-submit:hover { 
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 255, 255, 0.4);
+    }
+    /* Responsive adjustment */
+    @media (max-width: 992px) {
+      .feedback-container {
+        flex-direction: column;
+      }
+      .info-panel, .form-panel {
+        width: 100%;
+      }
+    }
+    /* Modal styles remain the same but use new accent color */
+    .success-modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); align-items: center; justify-content: center; }
+    .modal-content { background: #002a50; color: #fff; padding: 30px; border-radius: 12px; text-align: center; width: 90%; max-width: 400px; border: 1px solid #00ffff; box-shadow: 0 0 25px rgba(0, 255, 255, 0.3); animation: zoomIn 0.3s ease-out; }
+    .modal-icon { font-size: 4rem; color: #00ffff; margin-bottom: 20px; }
+    .btn-close-modal { background-color: #00ffff; color: #001f3f; border: none; padding: 10px 25px; border-radius: 8px; font-weight: 600; cursor: pointer; margin-top: 20px; }
+    .btn-close-modal:hover { background-color: #00cccc; }
+    @keyframes zoomIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1); } }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark px-4 py-2">
+    <a class="navbar-brand" href="#">Rhythmo</a>
+    <div class="ms-auto">
+      <a href="/profile" class="btn btn-outline-info">Back to profile</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="feedback-container">
+      <!-- Left Info Panel -->
+      <div class="info-panel">
+        <h2>Have an Idea?</h2>
+        <p>Your feedback is invaluable to us. Whether it's a bug report, a feature request, or a compliment, we're all ears. Help us shape the future of Rhythmo!</p>
+        <div class="info-icon">
+          <i class="fas fa-lightbulb"></i>
+        </div>
+      </div>
+
+      <!-- Right Form Panel -->
+      <div class="form-panel">
+        <form id="feedbackForm">
+          <div class="mb-4">
+            <label for="feedbackType" class="form-label fw-semibold">Feedback Type</label>
+            <select class="form-select" id="feedbackType">
+              <option>Feature Suggestion</option>
+              <option>Bug Report</option>
+              <option>General Feedback</option>
+              <option>Compliment</option>
+            </select>
+          </div>
+
+          <div class="mb-4">
+            <label for="feedbackMessage" class="form-label fw-semibold">Your Message</label>
+            <textarea class="form-control" id="feedbackMessage" rows="5" placeholder="Tell us what's on your mind..." required></textarea>
+          </div>
+          
+          <div class="mb-4 text-center">
+            <label class="form-label d-block mb-3 fw-semibold">Your Overall Rating</label>
+            <div class="star-rating">
+              <i class="fas fa-star" data-value="1"></i>
+              <i class="fas fa-star" data-value="2"></i>
+              <i class="fas fa-star" data-value="3"></i>
+              <i class="fas fa-star" data-value="4"></i>
+              <i class="fas fa-star" data-value="5"></i>
+            </div>
+            <input type="hidden" name="rating" id="ratingValue" value="0">
+          </div>
+
+          <div class="d-grid mt-5">
+            <button type="submit" class="btn btn-primary btn-lg btn-submit">Send Feedback</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div class="success-modal" id="successModal">
+    <div class="modal-content">
+      <div class="modal-icon">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <h3>Thank You!</h3>
+      <p>Your feedback has been sent. We appreciate you taking the time!</p>
+      <button class="btn-close-modal" id="closeModalBtn">Done</button>
+    </div>
+  </div>
+  
+  <script>
+    // Star and modal logic remains the same.
+    const stars = document.querySelectorAll('.star-rating .fa-star');
+    const ratingValueInput = document.getElementById('ratingValue');
+    let currentRating = 0;
+    
+    stars.forEach((star, index) => {
+      star.addEventListener('mouseover', () => {
+        for (let i = 0; i <= index; i++) stars[i].classList.add('active');
+        for (let i = index + 1; i < stars.length; i++) stars[i].classList.remove('active');
+      });
+      star.addEventListener('click', () => {
+        currentRating = index + 1;
+        ratingValueInput.value = currentRating;
+      });
+    });
+    document.querySelector('.star-rating').addEventListener('mouseleave', () => {
+      stars.forEach((s, i) => s.classList.toggle('active', i < currentRating));
+    });
+
+    const feedbackForm = document.getElementById('feedbackForm');
+    const successModal = document.getElementById('successModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    feedbackForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      successModal.style.display = 'flex';
+    });
+    closeModalBtn.addEventListener('click', () => {
+      successModal.style.display = 'none';
+      feedbackForm.reset();
+      currentRating = 0;
+      ratingValueInput.value = 0;
+      stars.forEach(s => s.classList.remove('active'));
+    });
+  </script>
+</body>
+</html>
